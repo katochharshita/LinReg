@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="appTitle">Jim's Ice Cream Sales: Linear Relationship</title>
+    <!-- Removed external Tailwind CDN to ensure local compatibility -->
+    <style>
+        /* --- START EMBEDDED TAILWIND CSS STYLES --- */
+        /* Tailwind Utility Reset (Simplified) */
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+        ::before, ::after { --tw-content: ''; }
+        
+        /* Utility Classes derived from Tailwind CSS */
+        .p-4 { padding: 1rem; }
+        .sm\:p-8 { padding: 2rem; }
+        .min-h-screen { min-height: 100vh; }
+        .flex { display: flex; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .w-full { width: 100%; }
+        .max-w-4xl { max-width: 56rem; }
+        .bg-white { background-color: #ffffff; }
+        .shadow-xl { --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); --tw-shadow-xl: var(--tw-shadow); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow-xl); }
+        .rounded-xl { border-radius: 0.75rem; }
+        .lg\:p-8 { padding: 2rem; }
+        .flex-col { flex-direction: column; }
+        .md\:flex-row { flex-direction: row; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .gap-4 { gap: 1rem; }
+        .text-left { text-align: left; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .font-bold { font-weight: 700; }
+        .text-gray-700 { color: #374151; }
+        .h-6 { height: 1.5rem; }
+        .flex-1 { flex: 1 1 0%; }
+        .md\:w-auto { width: auto; }
+        .space-x-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 0; margin-right: calc(1rem * var(--tw-space-x-reverse)); margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse))); }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .font-medium { font-weight: 500; }
+        .mr-2 { margin-right: 0.5rem; }
+        .p-1 { padding: 0.25rem; }
+        .border { border-width: 1px; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .rounded-md { border-radius: 0.375rem; }
+        .shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); --tw-shadow-sm: var(--tw-shadow); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow-sm); }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .text-indigo-700 { color: #4338ca; }
+        .font-semibold { font-weight: 600; }
+        .relative { position: relative; }
+        .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .h-full { height: 100%; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .absolute { position: absolute; }
+        .top-4 { top: 1rem; }
+        .left-4 { left: 1rem; }
+        .bg-white\/80 { background-color: rgb(255 255 255 / 0.8); }
+        .backdrop-blur-sm { --tw-backdrop-blur: blur(4px); backdrop-filter: var(--tw-backdrop-filter); }
+        .p-3 { padding: 0.75rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
+        .opacity-0 { opacity: 0; }
+        .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-500 { transition-duration: 500ms; }
+        .ease-in-out { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+        .pointer-events-none { pointer-events: none; }
+        .space-x-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 0; margin-right: calc(0.5rem * var(--tw-space-x-reverse)); margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse))); }
+        .w-4 { width: 1rem; }
+        .h-4 { height: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-center { text-align: center; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-red-500 { color: #ef4444; }
+        .border-t-2 { border-top-width: 2px; }
+        .border-yellow-500 { border-color: #f59e0b; }
+        .border-dashed { border-style: dashed; }
+        .border-green-500 { border-color: #10b981; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1rem * var(--tw-space-y-reverse)); }
+        .bg-yellow-500 { background-color: #f59e0b; }
+        .hover\:bg-yellow-600:hover { background-color: #d97706; }
+        .text-white { color: #ffffff; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property: var(--tw-shadow-color), color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .shadow-md { --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); --tw-shadow-md: var(--tw-shadow); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow-md); }
+        .active\:scale-95:active { transform: scale(0.95); }
+        .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gap-3 { gap: 0.75rem; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .hover\:bg-indigo-700:hover { background-color: #4338ca; }
+        .bg-red-500 { background-color: #ef4444; }
+        .hover\:bg-red-600:hover { background-color: #dc2626; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .text-indigo-600 { color: #4f46e5; }
+        .mt-1 { margin-top: 0.25rem; }
+        .block { display: block; }
+        
+        /* Custom CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        #chartCanvas {
+            border: 1px solid #e0e0e0;
+            background-color: #ffffff;
+            max-width: 100%;
+            cursor: default; /* No longer plotting */
+        }
+        /* Style for sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #d3d3d3;
+            outline: none;
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+        }
+        input[type="range"]:hover {
+            opacity: 1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+        }
+        
+        /* Animation styles for containers */
+        #checkPlotContainer, #sliderContainer {
+            transition: all 0.5s ease-in-out;
+            transform-origin: top;
+            overflow: hidden;
+        }
+        
+        /* State for sliders (hidden) */
+        .sliders-hidden {
+            opacity: 0;
+            max-height: 0;
+            transform: scaleY(0.8);
+            margin-top: 0 !important;
+        }
+        
+        /* State for sliders (visible) */
+        .sliders-visible {
+            opacity: 1;
+            max-height: 200px;
+            margin-top: 1.5rem;
+        }
+        
+        /* Check plot button is now permanently removed/hidden from the DOM */
+        /* --- END EMBEDDED TAILWIND CSS STYLES --- */
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-start justify-center">
+
+    <div id="app" class="w-full max-w-4xl bg-white shadow-xl rounded-xl p-4 sm:p-6 lg:p-8">
+        
+        <!-- Top Bar: Status Message and Selectors -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
+            <!-- Status Message -->
+            <p id="statusMessage" class="text-left text-base font-bold text-gray-700 h-6 flex-1 w-full md:w-auto">Use the sliders to find the line that best fits the red data points.</p>
+            
+            <!-- Controls: Language -->
+            <div class="flex items-center space-x-4">
+                <!-- Language Selector -->
+                <div class="flex items-center">
+                    <label for="languageSelect" class="text-sm font-medium text-gray-700 mr-2" id="languageLabel">Language:</label>
+                    <select id="languageSelect" class="p-1 border border-gray-300 rounded-md shadow-sm">
+                        <option value="en">English</option>
+                        <option value="de">Deutsch (German)</option>
+                        <option value="es">Español (Spanish)</option>
+                        <option value="pt">Português (Portuguese)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full aspect-[4/3] mb-6">
+            <canvas id="chartCanvas" class="w-full h-full rounded-lg"></canvas>
+            
+            <!-- Legend -->
+            <div id="legend" class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-md space-y-2 opacity-0 transition-opacity duration-500 ease-in-out pointer-events-none">
+                <div class="flex items-center space-x-2">
+                    <span class="w-4 text-center text-xl font-bold text-red-500">×</span>
+                    <span id="legendActualPointsLabel" class="text-xs font-medium text-gray-700">Actual Data Points</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 border-t-2 border-yellow-500 border-dashed"></div>
+                    <span id="legendStudentLineLabel" class="text-xs font-medium text-gray-700">Your Guess Line</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 border-t-2 border-green-500"></div>
+                    <span id="legendBestFitLabel" class="text-xs font-medium text-gray-700">Calculated Best Fit</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="space-y-4">
+            <!-- Sliders Container (Always Visible) -->
+            <div id="sliderContainer" class="sliders-visible">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <!-- Slope (m) Slider -->
+                    <div>
+                        <label for="slopeSlider" class="block text-sm font-medium text-gray-700" id="slopeLabel">
+                            Slope (m): <span id="slopeValue" class="font-bold text-indigo-600">5.60</span>
+                        </label>
+                        <input type="range" id="slopeSlider" min="-2" max="10" value="5.60" step="0.1" class="w-full mt-1">
+                    </div>
+                    <!-- Intercept (c) Slider -->
+                    <div>
+                        <label for="interceptSlider" class="block text-sm font-medium text-gray-700" id="interceptLabel">
+                            Intercept (c): <span id="interceptValue" class="font-bold text-indigo-600">-60.0</span>
+                        </label>
+                        <input type="range" id="interceptSlider" min="-100" max="20" value="-60.0" step="1" class="w-full mt-1">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="controlButtonsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button id="showBestFitBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md active:scale-95">
+                    Show Calculated Line of Best Fit
+                </button>
+                <button id="resetLineBtn" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md active:scale-95">
+                    Reset Graph
+                </button>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- FLIPPED Data Definitions (X=Temp, Y=Sales) ---
+        const DATA_POINTS = [
+            { x: 25, y: 84 }, { x: 26, y: 87 }, { x: 23, y: 74 }, { x: 29, y: 108 }, { x: 32, y: 127 }
+        ];
+        
+        // Updated Axis Ranges for Temp (0-40) and Sales (0-160)
+        const AXIS_CONFIG = {
+            xMin: 0, xMax: 40, xStep: 5, xSubStep: 1, 
+            yMin: 0, yMax: 160, yStep: 20, ySubStep: 10 
+        };
+        
+        // Updated Sliders for flipped axis (Steeper slope, negative intercept possible)
+        const SLIDER_CONFIG = {
+            slope: { min: -2, max: 10, step: 0.1, default: 5.6 },
+            intercept: { min: -100, max: 20, step: 1, default: -60.0, labelRef: 0 } // labelRef is x value where intercept is visually set
+        };
+
+        // --- Animation Handles ---
+        let bestFitLineAnimationRequest = null;
+
+        // --- Translation Dictionary ---
+        const translations = {
+            en: {
+                languageLabel: "Language:",
+                title: "Jim's Ice Cream Sales: Linear Relationship",
+                xLabel: "Avg Temperature (°C)", // Swapped
+                yLabel: "Ice-cream Sales", // Swapped
+                showBestFitBtn: "Show Calculated Line of Best Fit",
+                resetLineBtn: "Reset Graph",
+                slopeLabel: "Slope (m):",
+                interceptLabel: "Intercept (c):",
+                statusInitial: 'Use the sliders to find the line that best fits the red data points.',
+                statusSliders: "Adjust the sliders to make your line (dashed amber) match the red points.",
+                statusBestFit: "Compare your guess (orange) with the calculated best fit (green).", // HIDING ANSWER
+                legendActualPoints: "Actual Data Points",
+                legendStudentLine: "Your Guess Line",
+                legendBestFit: "Calculated Best Fit",
+            },
+            de: {
+                languageLabel: "Sprache:",
+                title: "Jims Eisverkäufe: Lineare Beziehung",
+                xLabel: "Durchschnittstemperatur (°C)",
+                yLabel: "Eisverkäufe",
+                showBestFitBtn: "Berechnete Ausgleichsgerade anzeigen",
+                resetLineBtn: "Grafik zurücksetzen",
+                slopeLabel: "Steigung (m):",
+                interceptLabel: "Achsenabschnitt (c):",
+                statusInitial: 'Verwenden Sie die Schieberegler, um die Linie zu finden, die am besten zu den roten Datenpunkten passt.',
+                statusSliders: "Passen Sie die Schieberegler an, damit Ihre Linie (gestrichelt, gelb) zu den roten Punkten passt.",
+                statusBestFit: "Vergleichen Sie Ihre Schätzung (orange) mit der berechneten Ausgleichsgerade (grün).", // HIDING ANSWER
+                legendActualPoints: "Tatsächliche Datenpunkte",
+                legendStudentLine: "Ihre geratene Linie",
+                legendBestFit: "Berechnete Ausgleichsgerade",
+            },
+            es: {
+                languageLabel: "Idioma:",
+                title: "Ventas de Helado de Jim: Relación Lineal",
+                xLabel: "Temperatura Media (°C)",
+                yLabel: "Ventas de Helado",
+                showBestFitBtn: "Mostrar Línea de Mejor Ajuste Calculada",
+                resetLineBtn: "Reiniciar Gráfico",
+                slopeLabel: "Pendiente (m):",
+                interceptLabel: "Intersección (c):",
+                statusInitial: 'Utilice los deslizadores para encontrar la línea que mejor se ajusta a los puntos de datos rojos.',
+                statusSliders: "Ajuste los deslizadores para que su línea (discontinua, ámbar) coincida con los puntos rojos.",
+                statusBestFit: "Compare su suposición (ámbar) con el mejor ajuste calculado (verde).", // HIDING ANSWER
+                legendActualPoints: "Puntos de Datos Reales",
+                legendStudentLine: "Su Línea de Suposición",
+                legendBestFit: "Mejor Ajuste Calculado",
+            },
+            pt: {
+                languageLabel: "Idioma:",
+                title: "Vendas de Sorvete de Jim: Relação Linear",
+                xLabel: "Temperatura Média (°C)",
+                yLabel: "Vendas de Sorvete",
+                showBestFitBtn: "Mostrar Linha de Melhor Ajuste Calculada",
+                resetLineBtn: "Reiniciar Gráfico",
+                slopeLabel: "Inclinação (m):",
+                interceptLabel: "Interseção (c):",
+                statusInitial: 'Use os controles deslizantes para encontrar a linha que melhor se ajusta aos pontos de dados vermelhos.',
+                statusSliders: "Ajuste os controles deslizantes para fazer sua linha (tracejada, âmbar) corresponder aos pontos vermelhos.",
+                statusBestFit: "Compare seu palpite (âmbar) com o melhor ajuste calculado (verde).", // HIDING ANSWER
+                legendActualPoints: "Pontos de Dados Reais",
+                legendStudentLine: "Sua Linha de Palpite",
+                legendBestFit: "Melhor Ajuste Calculado",
+            }
+        };
+        
+        // --- State Management ---
+        const state = {
+            lang: 'en',
+            mode: 'guessing', 
+            plottedPoints: [], 
+            showActualPoints: true, 
+            showBestFit: false,
+            guessSlope: SLIDER_CONFIG.slope.default,
+            guessIntercept: SLIDER_CONFIG.intercept.default,
+            isBestFitLineAnimating: false, 
+            bestFitLineAnimationProgress: 0, 
+            // bestFitValues: null, // Removed as no longer needed for display
+        };
+
+        // --- DOM Elements ---
+        const canvas = document.getElementById('chartCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusMessage = document.getElementById('statusMessage');
+        const showBestFitBtn = document.getElementById('showBestFitBtn');
+        const resetLineBtn = document.getElementById('resetLineBtn');
+        const languageSelect = document.getElementById('languageSelect');
+        const languageLabel = document.getElementById('languageLabel');
+        
+        const sliderContainer = document.getElementById('sliderContainer');
+        
+        const slopeSlider = document.getElementById('slopeSlider');
+        const slopeValue = document.getElementById('slopeValue');
+        const slopeLabel = document.getElementById('slopeLabel');
+        const interceptSlider = document.getElementById('interceptSlider');
+        const interceptValue = document.getElementById('interceptValue');
+        const interceptLabel = document.getElementById('interceptLabel');
+        
+        const legend = document.getElementById('legend');
+        // Removed legendStudentPointsLabel
+        const legendActualPointsLabel = document.getElementById('legendActualPointsLabel');
+        const legendStudentLineLabel = document.getElementById('legendStudentLineLabel');
+        const legendBestFitLabel = document.getElementById('legendBestFitLabel');
+
+
+        let padding;
+        let chartAreaWidth;
+        let chartAreaHeight;
+
+        // --- Utility Functions ---
+
+        /** Updates all visible text elements based on the current language. */
+        function updateUI() {
+            const t = translations[state.lang];
+            
+            appTitle.textContent = t.title;
+            languageLabel.textContent = t.languageLabel;
+            
+            showBestFitBtn.textContent = t.showBestFitBtn;
+            resetLineBtn.textContent = t.resetLineBtn;
+            
+            // Update slider labels
+            slopeLabel.childNodes[0].nodeValue = t.slopeLabel + ' ';
+            interceptLabel.childNodes[0].nodeValue = t.interceptLabel.replace('%x', '0') + ' ';
+
+            // Update slider constraints 
+            slopeSlider.min = SLIDER_CONFIG.slope.min;
+            slopeSlider.max = SLIDER_CONFIG.slope.max;
+            interceptSlider.min = SLIDER_CONFIG.intercept.min;
+            interceptSlider.max = SLIDER_CONFIG.intercept.max;
+
+
+            // Update legend labels
+            // Removed legendStudentPointsLabel update
+            legendActualPointsLabel.textContent = t.legendActualPoints;
+            legendStudentLineLabel.textContent = t.legendStudentLine;
+            legendBestFitLabel.textContent = t.legendBestFit;
+
+            updateStatusMessage(state.mode);
+            render();
+        }
+
+        /** Updates the status message based on the current state/mode. */
+        function updateStatusMessage(mode, data = null) {
+            const t = translations[state.lang];
+
+            if (mode === 'plotting') { 
+                statusMessage.textContent = t.statusInitial;
+            } else if (mode === 'guessing') {
+                if (!state.showBestFit) {
+                    statusMessage.innerHTML = `<span class="text-yellow-600">${t.statusInitial}</span>`;
+                } else {
+                    statusMessage.textContent = t.statusSliders;
+                }
+            } else if (mode === 'finished') {
+                // Removed data handling logic
+                statusMessage.innerHTML = `<span class="text-green-600">${t.statusBestFit}</span>`;
+            }
+        }
+
+
+        /** Scale Conversions using single config */
+        function dataToPixelX(xData) {
+            const rangeX = AXIS_CONFIG.xMax - AXIS_CONFIG.xMin;
+            const normalizedX = (xData - AXIS_CONFIG.xMin) / rangeX;
+            return padding + normalizedX * chartAreaWidth;
+        }
+
+        function dataToPixelY(yData) {
+            const rangeY = AXIS_CONFIG.yMax - AXIS_CONFIG.yMin;
+            const normalizedY = (yData - AXIS_CONFIG.yMin) / rangeY;
+            return canvas.height - padding - normalizedY * chartAreaHeight;
+        }
+
+        // --- Drawing Functions ---
+
+        function drawAxes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const t = translations[state.lang];
+            const axis = AXIS_CONFIG;
+
+            // Borders
+            ctx.beginPath();
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.moveTo(padding, dataToPixelY(axis.yMin)); // Bottom-Left
+            ctx.lineTo(padding + chartAreaWidth, dataToPixelY(axis.yMin)); // X-axis
+            ctx.moveTo(padding, dataToPixelY(axis.yMin)); // Bottom-Left
+            ctx.lineTo(padding, dataToPixelY(axis.yMax)); // Y-axis
+            ctx.stroke();
+
+            // Text Style
+            ctx.fillStyle = '#4a5568';
+            ctx.font = `bold ${Math.max(12, padding * 0.22)}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // --- Y-Axis Labels ---
+            const yStep = axis.yStep;
+            const ySubStep = axis.ySubStep;
+            
+            for (let tick = axis.yMin; tick <= axis.yMax; tick += ySubStep) {
+                const y = dataToPixelY(tick);
+                const isMajor = Math.abs(tick % yStep) < 0.01 || Math.abs(tick % yStep - yStep) < 0.01;
+                
+                ctx.beginPath();
+                ctx.strokeStyle = isMajor ? '#666' : '#bbb'; 
+                ctx.lineWidth = isMajor ? 1.5 : 0.8;
+                if (!isMajor) ctx.setLineDash([2, 4]); else ctx.setLineDash([]);
+
+                ctx.moveTo(padding, y);
+                ctx.lineTo(padding + chartAreaWidth, y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                if (isMajor) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#333';
+                    ctx.fillText(tick.toFixed(0), padding - 10, y);
+                }
+            }
+
+            // --- X-Axis Labels ---
+            const xStep = axis.xStep;
+            const xSubStep = axis.xSubStep;
+            
+            for (let tick = axis.xMin; tick <= axis.xMax; tick += xSubStep) {
+                const x = dataToPixelX(tick);
+                const isMajor = Math.abs(tick % xStep) < 0.01 || Math.abs(tick % xStep - xStep) < 0.01;
+                
+                ctx.beginPath();
+                ctx.strokeStyle = isMajor ? '#666' : '#bbb'; 
+                ctx.lineWidth = isMajor ? 1.5 : 0.8;
+                if (!isMajor) ctx.setLineDash([2, 4]); else ctx.setLineDash([]);
+
+                ctx.moveTo(x, dataToPixelY(axis.yMin));
+                ctx.lineTo(x, dataToPixelY(axis.yMax));
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                if (isMajor) {
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#333';
+                    // Tick mark
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(x, dataToPixelY(axis.yMin));
+                    ctx.lineTo(x, dataToPixelY(axis.yMin) + 5);
+                    ctx.stroke();
+
+                    ctx.fillText(tick.toFixed(0), x, dataToPixelY(axis.yMin) + 15);
+                }
+            }
+
+            // Titles
+            ctx.font = `bold ${Math.max(14, padding * 0.3)}px Inter, sans-serif`; 
+            // X Label - Closer Position
+            ctx.fillText(t.xLabel, padding + chartAreaWidth / 2, canvas.height - padding + 35);
+            // Y Label - Closer Position
+            ctx.save();
+            ctx.translate(padding - 35, padding + chartAreaHeight / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText(t.yLabel, 0, 0);
+            ctx.restore();
+        }
+
+        function drawActualDataPoints() {
+            // Sort data by x-value for animation (still good practice)
+            const sortedData = [...DATA_POINTS].sort((a, b) => a.x - b.x);
+            
+            for (const point of sortedData) {
+                const px = dataToPixelX(point.x);
+                const py = dataToPixelY(point.y);
+                ctx.font = '20px sans-serif';
+                ctx.fillStyle = '#ef4444';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('×', px, py);
+            }
+        }
+
+        function drawLinePx(px1, py1, px2, py2, color, isDashed = false) {
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            if (isDashed) ctx.setLineDash([5, 5]); else ctx.setLineDash([]);
+            ctx.moveTo(px1, py1);
+            ctx.lineTo(px2, py2);
+            ctx.stroke();
+            ctx.setLineDash([]); 
+        }
+
+        function drawUserGuessLine() {
+            const axis = AXIS_CONFIG;
+            const m = state.guessSlope;
+            const c = state.guessIntercept; 
+
+            // Equation: y = mx + c
+            const lineStart = { x: axis.xMin, y: m * axis.xMin + c };
+            const lineEnd = { x: axis.xMax, y: m * axis.xMax + c };
+            
+            // Convert to pixels
+            drawLinePx(dataToPixelX(lineStart.x), dataToPixelY(lineStart.y), dataToPixelX(lineEnd.x), dataToPixelY(lineEnd.y), '#f59e0b', true);
+        }
+
+        function drawBestFitLine() {
+            const axis = AXIS_CONFIG;
+            const dataPoints = DATA_POINTS;
+
+            let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0, N = dataPoints.length;
+
+            dataPoints.forEach(p => {
+                sumX += p.x;
+                sumY += p.y;
+                sumXY += p.x * p.y;
+                sumXX += p.x * p.x;
+            });
+
+            // Standard y = mx + b (b is intercept at x=0)
+            const m = (N * sumXY - sumX * sumY) / (N * sumXX - sumX * sumX);
+            const b = (sumY - m * sumX) / N; 
+            
+            // Draw
+            const lineStart = { x: axis.xMin, y: m * axis.xMin + b };
+            let lineEnd;
+            
+            if (state.isBestFitLineAnimating) {
+                const progress = state.bestFitLineAnimationProgress;
+                const animatedX = axis.xMin + (axis.xMax - axis.xMin) * progress;
+                const animatedY = m * animatedX + b;
+                lineEnd = { x: animatedX, y: animatedY };
+            } else {
+                lineEnd = { x: axis.xMax, y: m * axis.xMax + b };
+            }
+
+            drawLinePx(dataToPixelX(lineStart.x), dataToPixelY(lineStart.y), dataToPixelX(lineEnd.x), dataToPixelY(lineEnd.y), '#10b981', false);
+
+            if (!state.isBestFitLineAnimating) {
+                // Just update status, no data passing needed
+                updateStatusMessage('finished', null);
+            }
+        }
+
+        function render() {
+            drawAxes();
+            // We always show actual points
+            if (state.showActualPoints) drawActualDataPoints();
+            
+            // We always draw the user's guess line
+            drawUserGuessLine(); 
+            
+            // Draw best fit if needed
+            if (state.showBestFit || state.isBestFitLineAnimating) {
+                drawBestFitLine();
+            }
+        }
+        
+        // --- Event Handlers ---
+
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+
+            padding = Math.min(canvas.width, canvas.height) * 0.12; 
+            padding = Math.max(padding, 60); 
+
+            chartAreaWidth = canvas.width - (padding * 1.5); 
+            chartAreaHeight = canvas.height - (padding * 1.5); 
+            
+            ctx.font = `bold ${Math.max(12, padding * 0.22)}px Inter, sans-serif`;
+            const yLabelWidth = ctx.measureText(AXIS_CONFIG.yMax.toFixed(0)).width + 15;
+            padding = Math.max(padding, yLabelWidth, 60);
+            
+            chartAreaWidth = canvas.width - padding - (padding * 0.5); 
+            chartAreaHeight = canvas.height - padding - (padding * 0.5); 
+
+            render();
+        }
+
+        
+        function handleSliderChange() {
+            if (state.isBestFitLineAnimating) return;
+            state.guessSlope = parseFloat(slopeSlider.value);
+            state.guessIntercept = parseFloat(interceptSlider.value);
+            slopeValue.textContent = state.guessSlope.toFixed(2);
+            interceptValue.textContent = state.guessIntercept.toFixed(1);
+            if (state.showBestFit) {
+                // If best fit is shown, update status to prompt comparison
+                updateStatusMessage('guessing');
+            }
+            state.showBestFit = false; // Hide green line when sliders are moved
+            legend.classList.add('opacity-0');
+            render();
+        }
+
+        function handleShowBestFit() {
+            if (state.mode !== 'guessing' && state.mode !== 'finished') return;
+            if (state.showBestFit) return;
+
+            state.showBestFit = true;
+            state.mode = 'finished';
+
+            canvas.style.cursor = 'default';
+            legend.classList.remove('opacity-0');
+
+            state.isBestFitLineAnimating = true;
+            state.bestFitLineAnimationProgress = 0;
+
+            // Disable controls during animation
+            showBestFitBtn.disabled = true;
+            resetLineBtn.disabled = true;
+            slopeSlider.disabled = true;
+            interceptSlider.disabled = true;
+            languageSelect.disabled = true;
+
+            let startTime = null;
+            const animationDuration = 500;
+
+            function animateBestFitLine(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / animationDuration, 1);
+                state.bestFitLineAnimationProgress = progress;
+                render(); 
+
+                if (progress < 1) {
+                    bestFitLineAnimationRequest = requestAnimationFrame(animateBestFitLine);
+                } else {
+                    bestFitLineAnimationRequest = null;
+                    state.isBestFitLineAnimating = false;
+                    
+                    // Re-enable controls
+                    showBestFitBtn.disabled = false;
+                    resetLineBtn.disabled = false;
+                    slopeSlider.disabled = false;
+                    interceptSlider.disabled = false;
+                    languageSelect.disabled = false;
+                    
+                    render();
+                }
+            }
+            bestFitLineAnimationRequest = requestAnimationFrame(animateBestFitLine);
+        }
+        
+        function handleResetGraph() {
+            if (bestFitLineAnimationRequest) cancelAnimationFrame(bestFitLineAnimationRequest);
+            
+            bestFitLineAnimationRequest = null;
+            
+            state.mode = 'guessing'; 
+            state.showBestFit = false;
+            state.isBestFitLineAnimating = false; 
+            state.bestFitLineAnimationProgress = 0; 
+            // state.bestFitValues = null; // Removed
+            
+            // Reset sliders to default
+            state.guessSlope = SLIDER_CONFIG.slope.default;
+            state.guessIntercept = SLIDER_CONFIG.intercept.default;
+            slopeSlider.value = state.guessSlope;
+            interceptSlider.value = state.guessIntercept;
+            slopeValue.textContent = state.guessSlope.toFixed(2);
+            interceptValue.textContent = state.guessIntercept.toFixed(1);
+            
+            showBestFitBtn.disabled = false;
+            resetLineBtn.disabled = false;
+
+            legend.classList.add('opacity-0');
+            
+            // Ensure sliders and language selector are enabled
+            slopeSlider.disabled = false;
+            interceptSlider.disabled = false;
+            languageSelect.disabled = false;
+
+            canvas.style.cursor = 'default';
+
+            updateStatusMessage(state.mode);
+            render();
+        }
+        
+        function handleLanguageChange(event) {
+            state.lang = event.target.value;
+            updateUI();
+        }
+
+        window.onload = function() {
+            // Initial language
+            const initialLang = (navigator.language || navigator.userLanguage || 'en').substring(0, 2);
+            if (translations[initialLang]) {
+                state.lang = initialLang;
+                languageSelect.value = initialLang;
+            } else {
+                state.lang = 'en';
+            }
+            
+            // Initialize slider constraints
+            slopeSlider.min = SLIDER_CONFIG.slope.min;
+            slopeSlider.max = SLIDER_CONFIG.slope.max;
+            slopeSlider.step = SLIDER_CONFIG.slope.step;
+            
+            interceptSlider.min = SLIDER_CONFIG.intercept.min;
+            interceptSlider.max = SLIDER_CONFIG.intercept.max;
+            interceptSlider.step = SLIDER_CONFIG.intercept.step;
+
+            handleResetGraph(); 
+            updateUI();
+            
+            // FIX for local environment rendering issue
+            setTimeout(() => {
+                resizeCanvas(); 
+            }, 0);
+
+            window.addEventListener('resize', resizeCanvas);
+            languageSelect.addEventListener('change', handleLanguageChange);
+            slopeSlider.addEventListener('input', handleSliderChange);
+            interceptSlider.addEventListener('input', handleSliderChange);
+            showBestFitBtn.addEventListener('click', handleShowBestFit);
+            resetLineBtn.addEventListener('click', handleResetGraph);
+        }
+
+    </script>
+</body>
+</html>
+
